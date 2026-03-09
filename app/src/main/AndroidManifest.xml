@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.App_ai"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ForgotPasswordActivity" />
+        <activity android:name=".CheckEmailActivity" />
+        <activity android:name=".DashboardActivity" />
+        <activity android:name=".ProfileActivity" />
+        <activity android:name=".MyExamsActivity" />
+        <activity android:name=".CompletedExamsActivity" />
+        <activity android:name=".ExamResultsActivity" />
+        <activity android:name=".PerformanceAnalyticsActivity" />
+        <activity android:name=".SemesterPerformanceActivity" />
+        <activity android:name=".YearlyPerformanceActivity" />
+        <activity android:name=".FacultyDashboardActivity" />
+        <activity android:name=".AdminDashboardActivity" />
+        <activity android:name=".ManageUsersActivity" />
+        <activity android:name=".ManageDepartmentsActivity" />
+        <activity android:name=".SystemSettingsActivity" />
+        <activity android:name=".CreateExamActivity" />
+        <activity android:name=".ManageExamsActivity" />
+        <activity android:name=".ExamDetailsActivity" />
+        <activity android:name=".EditExamActivity" />
+        <activity android:name=".SelectExamActivity" />
+        <activity android:name=".TheoryEvaluationSetupActivity" />
+        <activity android:name=".TheoryEvaluationReadyActivity" />
+        <activity android:name=".TheoryEvaluationStudentUploadActivity" />
+        <activity android:name=".TheoryEvaluationCompletedActivity" />
+        <activity android:name=".TheoryExamResultsActivity" />
+        <activity android:name=".OMREvaluationSetupActivity" />
+        <activity android:name=".OMRAnswerKeyActivity" />
+        <activity android:name=".OMRStudentUploadActivity" />
+        <activity android:name=".OMREvaluationCompletedActivity" />
+        <activity android:name=".OMRExamResultsActivity" />
+        <activity android:name=".StudentResultsListActivity" />
+        <activity android:name=".DepartmentDetailsActivity" />
+    </application>
+
+</manifest>

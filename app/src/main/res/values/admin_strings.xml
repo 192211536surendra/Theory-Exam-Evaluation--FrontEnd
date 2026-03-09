@@ -1,0 +1,50 @@
+<resources>
+    <string name="admin_dashboard">Admin Dashboard</string>
+    <string name="welcome_administrator">Welcome, Administrator</string>
+    <string name="system_management_analytics">System Management &amp; Analytics</string>
+    <string name="total_faculty">Total Faculty</string>
+    <string name="total_students">Total Students</string>
+    <string name="active_exams">Active Exams</string>
+    <string name="departments">Departments</string>
+    <string name="system_management">SYSTEM MANAGEMENT</string>
+    <string name="manage_users">Manage Users</string>
+    <string name="manage_users_desc">Add or manage faculty and students</string>
+    <string name="manage_departments">Manage Departments</string>
+    <string name="manage_departments_desc">Configure departments and courses</string>
+    <string name="system_settings">System Settings</string>
+    <string name="system_settings_desc">Configure system parameters</string>
+    <string name="recent_activity">RECENT ACTIVITY</string>
+    <string name="activity_faculty_reg">New faculty registered: Dr. Emily Chen</string>
+    <string name="activity_exams_eval">42 exams evaluated successfully</string>
+    <string name="activity_backup">System backup completed</string>
+    <string name="time_1_hour_ago">1 hour ago</string>
+    <string name="time_3_hours_ago">3 hours ago</string>
+    <string name="time_yesterday">Yesterday</string>
+
+    <!-- Manage Departments -->
+    <string name="head_label">Head: %s</string>
+    <string name="faculty_count_label">Faculty</string>
+    <string name="students_count_label">Students</string>
+    <string name="courses_count_label">Courses</string>
+    <string name="total_faculty_summary">Total Faculty</string>
+    <string name="total_students_summary">Total\nStudents</string>
+
+    <!-- System Settings -->
+    <string name="general_settings">GENERAL SETTINGS</string>
+    <string name="enable_notifications">Enable Notifications</string>
+    <string name="enable_notifications_desc">Send system notifications to users</string>
+    <string name="email_alerts">Email Alerts</string>
+    <string name="email_alerts_desc">Send email notifications for important events</string>
+    <string name="guest_access">Guest Access</string>
+    <string name="guest_access_desc">Allow guest users to view public content</string>
+    <string name="security">SECURITY</string>
+    <string name="two_factor_auth">Two-Factor Authentication</string>
+    <string name="two_factor_auth_desc">Require 2FA for all users</string>
+    <string name="maintenance_mode">Maintenance Mode</string>
+    <string name="maintenance_mode_desc">Restrict system access for maintenance</string>
+    <string name="backup_data">BACKUP &amp; DATA</string>
+    <string name="automatic_backup">Automatic Backup</string>
+    <string name="automatic_backup_desc">Daily automated system backup at 2:00 AM</string>
+    <string name="run_manual_backup">Run Manual Backup Now</string>
+    <string name="save_settings">Save Settings</string>
+</resources>
