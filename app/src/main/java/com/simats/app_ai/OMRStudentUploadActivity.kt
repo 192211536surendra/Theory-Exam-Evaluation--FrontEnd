@@ -150,7 +150,7 @@ class OMRStudentUploadActivity : AppCompatActivity() {
                 if (bytes != null) {
                     val fileName = getFileName(uri)
                     val requestFile = bytes.toRequestBody("multipart/form-data".toMediaTypeOrNull())
-                    MultipartBody.Part.createFormData("sheets", fileName, requestFile)
+                    MultipartBody.Part.createFormData("files", fileName, requestFile)
                 } else null
             } catch (e: Exception) {
                 null

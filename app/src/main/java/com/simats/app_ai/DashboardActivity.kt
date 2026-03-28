@@ -159,11 +159,27 @@ class DashboardActivity : AppCompatActivity() {
                 val completedList = mutableListOf<StudentMyResultsResponse>()
                 
                 if (resultsResponse.isSuccessful && resultsResponse.body() != null) {
-                    completedList.addAll(resultsResponse.body()!!)
+                    val body = resultsResponse.body()!! // It's a List now
+                    val allExamsFromApi = examsResponse.body()?.allExams ?: emptyList()
+                    
+                    body.forEach { res ->
+                        // Match with exam to get total marks
+                        val matchedExam = allExamsFromApi.find { it.id == res.examId }
+                        if (matchedExam != null) {
+                            res.totalMarks = matchedExam.totalMarks
+                            if (res.obtainedMarks == null || res.obtainedMarks == 0.0) {
+                                if (res.percent != null && matchedExam.totalMarks != null && matchedExam.totalMarks!! > 0) {
+                                    res.obtainedMarks = (res.percent!! * matchedExam.totalMarks!! / 100.0)
+                                }
+                            }
+                        }
+                    }
+                    completedList.addAll(body)
                 }
                 
                 if (examsResponse.isSuccessful && examsResponse.body() != null) {
-                    val evaluated = examsResponse.body()!!.filter {
+                    val allExams = examsResponse.body()!!.allExams
+                    val evaluated = allExams.filter {
                         val status = it.status?.lowercase()?.trim() ?: ""
                         status == "evaluated" || status == "completed" || status == "finished"
                     }
@@ -175,6 +191,7 @@ class DashboardActivity : AppCompatActivity() {
                                     examId = exam.id,
                                     examName = exam.examName,
                                     percent = null,
+                                    totalMarks = exam.totalMarks,
                                     aiFeedback = null,
                                     performance = null,
                                     createdAt = exam.createdAt
@@ -201,7 +218,7 @@ class DashboardActivity : AppCompatActivity() {
             try {
                 val response = RetrofitClient.apiService.getStudentExams(token)
                 if (response.isSuccessful && response.body() != null) {
-                    val exams = response.body()!!
+                    val exams = response.body()!!.allExams
                     val upcoming = exams.filter { 
                         val status = it.status?.lowercase()?.trim() ?: ""
                         status != "completed" && status != "evaluated" && status != "finished"
@@ -254,6 +271,9 @@ class DashboardActivity : AppCompatActivity() {
                 val intent = Intent(this, ExamResultsActivity::class.java)
                 intent.putExtra("EXAM_ID", result.examId)
                 intent.putExtra("EXAM_NAME", result.examName)
+                intent.putExtra("OBTAINED_MARKS", result.obtainedMarks ?: 0.0)
+                intent.putExtra("TOTAL_MARKS", result.totalMarks ?: 0.0)
+                intent.putExtra("PERCENTAGE", result.percent ?: 0.0)
                 startActivity(intent)
             }
             resultsContainer.addView(itemView)

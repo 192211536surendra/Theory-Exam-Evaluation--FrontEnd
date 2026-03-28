@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 
@@ -18,8 +19,10 @@ data class StudentResult(
     val percentage: String = "0%"
 )
 
-class StudentResultAdapter(private var studentList: List<StudentResult>) :
-    RecyclerView.Adapter<StudentResultAdapter.ViewHolder>() {
+class StudentResultAdapter(
+    private var studentList: List<StudentResult>,
+    private val onDeleteClick: (StudentResult) -> Unit
+) : RecyclerView.Adapter<StudentResultAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val name: TextView = view.findViewById(R.id.student_name)
@@ -30,6 +33,7 @@ class StudentResultAdapter(private var studentList: List<StudentResult>) :
         val percentage: TextView = view.findViewById(R.id.student_percentage)
         val avatarCard: androidx.cardview.widget.CardView = view.findViewById(R.id.avatar_card)
         val avatarIcon: ImageView = view.findViewById(R.id.student_avatar_icon)
+        val moreOptions: ImageView = view.findViewById(R.id.btn_more)
     }
 
     fun updateList(newList: List<StudentResult>) {
@@ -51,6 +55,19 @@ class StudentResultAdapter(private var studentList: List<StudentResult>) :
         holder.grade.text = student.grade
         holder.percentage.text = student.percentage
         
+        holder.moreOptions.visibility = View.VISIBLE
+        holder.moreOptions.setOnClickListener { view ->
+            val popup = PopupMenu(view.context, view)
+            popup.menu.add("Delete")
+            popup.setOnMenuItemClickListener { item ->
+                if (item.title == "Delete") {
+                    onDeleteClick(student)
+                    true
+                } else false
+            }
+            popup.show()
+        }
+
         if (student.status == "Failed") {
             holder.statusBadge.text = "FAIL"
             holder.statusBadge.setBackgroundResource(R.drawable.status_failed_outline_bg)

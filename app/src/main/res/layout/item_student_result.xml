@@ -56,21 +56,37 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/student_status_badge"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:background="@drawable/status_failed_outline_bg"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:text="FAIL"
-                android:textColor="#EF5350"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:drawableStart="@drawable/ic_close"
-                android:drawablePadding="4dp"
-                app:drawableTint="#EF5350"/>
+                android:gravity="end"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/student_status_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/status_failed_outline_bg"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:text="FAIL"
+                    android:textColor="#EF5350"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:drawableStart="@drawable/ic_close"
+                    android:drawablePadding="4dp"
+                    app:drawableTint="#EF5350"
+                    android:layout_marginEnd="8dp"/>
+
+                <ImageView
+                    android:id="@+id/btn_more"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_more_vert"
+                    android:contentDescription="More options"
+                    app:tint="@color/text_grey"/>
+            </LinearLayout>
         </RelativeLayout>
 
         <LinearLayout

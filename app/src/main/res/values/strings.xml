@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">app_ai</string>
+    <string name="exam_ai">EXAM AI</string>
+    <string name="intelligent_evaluation_system">INTELLIGENT EVALUATION SYSTEM</string>
     <string name="examai_pro">ExamAI Pro</string>
     <string name="sign_in_to_continue">Sign in to continue</string>
     <string name="email_address">Email Address</string>

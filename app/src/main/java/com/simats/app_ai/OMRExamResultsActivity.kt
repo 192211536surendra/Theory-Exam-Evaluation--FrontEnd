@@ -51,7 +51,8 @@ class OMRExamResultsActivity : AppCompatActivity() {
             intent.putExtra("EXAM_ID", exam.id)
             intent.putExtra("EXAM_NAME", exam.examName)
             intent.putExtra("COURSE_CODE", exam.courseCode ?: "")
-            intent.putExtra("EXAM_TYPE", "OMR_RESULT") 
+            intent.putExtra("EXAM_TYPE", "OMR")
+            intent.putExtra("TOTAL_MARKS", exam.totalMarks ?: 100)
             startActivity(intent)
         }
         rvExams.adapter = examAdapter

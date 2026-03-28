@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
@@ -83,25 +84,36 @@ class ManageExamsActivity : AppCompatActivity() {
     }
 
     private fun fetchExams() {
-        val token = UserRepository.authToken ?: return
+        val token = UserRepository.authToken
+        if (token == null) {
+            Toast.makeText(this, "Session expired, please login again", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         progressBar.visibility = View.VISIBLE
         
         lifecycleScope.launch {
             try {
+                Log.d("ManageExams", "Fetching exams with token: $token")
                 val response = RetrofitClient.apiService.getFacultyExams(token)
                 progressBar.visibility = View.GONE
+                
                 if (response.isSuccessful && response.body() != null) {
                     val exams: List<ExamModel> = response.body()!!
+                    Log.d("ManageExams", "Successfully fetched ${exams.size} exams")
                     examList.clear()
                     examList.addAll(exams)
                     examAdapter.updateExams(examList)
                     updateStats(exams)
                 } else {
-                    Toast.makeText(this@ManageExamsActivity, "Failed to load exams", Toast.LENGTH_SHORT).show()
+                    val errorMsg = response.errorBody()?.string() ?: "Unknown error"
+                    Log.e("ManageExams", "Failed to load exams. Code: ${response.code()}, Error: $errorMsg")
+                    Toast.makeText(this@ManageExamsActivity, "Failed to load exams: ${response.code()}", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 progressBar.visibility = View.GONE
-                Toast.makeText(this@ManageExamsActivity, "Connection Error", Toast.LENGTH_SHORT).show()
+                Log.e("ManageExams", "Exception fetching exams: ${e.message}", e)
+                Toast.makeText(this@ManageExamsActivity, "Connection Error: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -135,11 +147,11 @@ class ManageExamsActivity : AppCompatActivity() {
                     Toast.makeText(this@ManageExamsActivity, "Exam deleted successfully", Toast.LENGTH_SHORT).show()
                     fetchExams()
                 } else {
-                    Toast.makeText(this@ManageExamsActivity, "Failed to delete exam", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@ManageExamsActivity, "Failed to delete exam: ${response.code()}", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 progressBar.visibility = View.GONE
-                Toast.makeText(this@ManageExamsActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@ManageExamsActivity, "Error: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
             }
         }
     }

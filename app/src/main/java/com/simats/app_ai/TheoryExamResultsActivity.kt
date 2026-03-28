@@ -50,6 +50,8 @@ class TheoryExamResultsActivity : AppCompatActivity() {
             intent.putExtra("EXAM_ID", exam.id)
             intent.putExtra("EXAM_NAME", exam.examName)
             intent.putExtra("COURSE_CODE", exam.courseCode ?: "")
+            intent.putExtra("EXAM_TYPE", "THEORY")
+            intent.putExtra("TOTAL_MARKS", exam.totalMarks ?: 100.0)
             startActivity(intent)
         }
         rvExams.adapter = examAdapter
@@ -63,11 +65,23 @@ class TheoryExamResultsActivity : AppCompatActivity() {
         
         lifecycleScope.launch {
             try {
-                val response = RetrofitClient.apiService.getFacultyExams(token)
+                val response = RetrofitClient.apiService.getTheoryExams(token)
                 progressBar.visibility = View.GONE
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
-                    val exams = body.filter { it.type.equals("THEORY", ignoreCase = true) }
+                    
+                    val exams = body.map { res ->
+                        ExamModel(
+                            id = res.id,
+                            examName = res.examTitle,
+                            type = "THEORY",
+                            courseCode = res.subjectCode,
+                            createdAt = res.createdAt,
+                            status = "completed",
+                            totalMarks = res.totalMarks.toDouble()
+                        )
+                    }
+                    
                     examList.clear()
                     examList.addAll(exams)
                     examAdapter.updateExams(examList)
@@ -86,6 +100,7 @@ class TheoryExamResultsActivity : AppCompatActivity() {
         tvTotal.text = exams.size.toString()
         val completedCount = exams.count { it.status?.equals("completed", ignoreCase = true) == true }
         tvEvaluated.text = completedCount.toString()
+        // Fixed: Show real count instead of hardcoded * 12
         tvPublished.text = completedCount.toString()
     }
 }

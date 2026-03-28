@@ -37,7 +37,7 @@
                     android:id="@+id/toolbar_subtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cs202_ds"
+                    android:text=""
                     android:textColor="@color/text_grey"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -79,7 +79,7 @@
                         android:id="@+id/exam_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/quiz_3_data_structures"
+                        android:text="Loading..."
                         android:textColor="@android:color/white"
                         android:textSize="16sp" />
 
@@ -87,7 +87,7 @@
                         android:id="@+id/exam_date"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/feb_5_2026"
+                        android:text=""
                         android:textColor="#BBDEFB"
                         android:textSize="12sp" />
 
@@ -103,7 +103,7 @@
                         android:id="@+id/total_score"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/score_92_100"
+                        android:text="- / -"
                         android:textColor="@android:color/white"
                         android:textSize="48sp"
                         android:textStyle="bold" />
@@ -112,7 +112,7 @@
                         android:id="@+id/total_percentage"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/percent_92"
+                        android:text="0%"
                         android:textColor="#BBDEFB"
                         android:textSize="20sp" />
 
@@ -142,7 +142,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_gravity="center"
-                                    android:text="@string/grade_aplus"
+                                    android:text="-"
                                     android:textColor="@android:color/white"
                                     android:textStyle="bold" />
                             </FrameLayout>
@@ -176,7 +176,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="@string/rank_8_145"
+                                android:text="---"
                                 android:textColor="@android:color/white"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -211,7 +211,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="@string/percentile_95th"
+                                android:text="---"
                                 android:textColor="@android:color/white"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -274,370 +274,15 @@
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <!-- Question 1 -->
-            <androidx.cardview.widget.CardView
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_questions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:id="@+id/q1_text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentStart="true"
-                            android:layout_toStartOf="@id/score1"
-                            android:text="@string/q1_title"
-                            android:textColor="@android:color/black"
-                            android:textSize="14sp" />
-                        <TextView
-                            android:id="@+id/score1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_marginStart="8dp"
-                            android:text="@string/score_19_20"
-                            android:textColor="@color/primary_blue"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-
-                    <ProgressBar
-                        android:id="@+id/progress1"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="4dp"
-                        android:layout_marginTop="8dp"
-                        android:progress="95"
-                        android:progressDrawable="@drawable/button_background" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/role_button_background"
-                        android:backgroundTint="@color/light_blue"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/ai_feedback"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:id="@+id/feedback1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/q1_feedback"
-                            android:textColor="@android:color/black"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Question 2 -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:id="@+id/q2_text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentStart="true"
-                            android:layout_toStartOf="@id/score2"
-                            android:text="@string/q2_title"
-                            android:textColor="@android:color/black"
-                            android:textSize="14sp" />
-                        <TextView
-                            android:id="@+id/score2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_marginStart="8dp"
-                            android:text="@string/score_15_15"
-                            android:textColor="@color/primary_blue"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-
-                    <ProgressBar
-                        android:id="@+id/progress2"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="4dp"
-                        android:layout_marginTop="8dp"
-                        android:progress="100"
-                        android:progressDrawable="@drawable/button_background" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/role_button_background"
-                        android:backgroundTint="@color/light_blue"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/ai_feedback"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:id="@+id/feedback2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/q2_feedback"
-                            android:textColor="@android:color/black"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Question 3 -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:id="@+id/q3_text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentStart="true"
-                            android:layout_toStartOf="@id/score3"
-                            android:text="@string/q3_title"
-                            android:textColor="@android:color/black"
-                            android:textSize="14sp" />
-                        <TextView
-                            android:id="@+id/score3"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_marginStart="8dp"
-                            android:text="@string/score_23_25"
-                            android:textColor="@color/primary_blue"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-
-                    <ProgressBar
-                        android:id="@+id/progress3"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="4dp"
-                        android:layout_marginTop="8dp"
-                        android:progress="92"
-                        android:progressDrawable="@drawable/button_background" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/role_button_background"
-                        android:backgroundTint="@color/light_blue"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/ai_feedback"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:id="@+id/feedback3"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/q3_feedback"
-                            android:textColor="@android:color/black"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Question 4 -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:id="@+id/q4_text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentStart="true"
-                            android:layout_toStartOf="@id/score4"
-                            android:text="@string/q4_title"
-                            android:textColor="@android:color/black"
-                            android:textSize="14sp" />
-                        <TextView
-                            android:id="@+id/score4"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_marginStart="8dp"
-                            android:text="@string/score_18_20"
-                            android:textColor="@color/primary_blue"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-
-                    <ProgressBar
-                        android:id="@+id/progress4"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="4dp"
-                        android:layout_marginTop="8dp"
-                        android:progress="90"
-                        android:progressDrawable="@drawable/button_background" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/role_button_background"
-                        android:backgroundTint="@color/light_blue"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/ai_feedback"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:id="@+id/feedback4"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/q4_feedback"
-                            android:textColor="@android:color/black"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Question 5 -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:id="@+id/q5_text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentStart="true"
-                            android:layout_toStartOf="@id/score5"
-                            android:text="@string/q5_title"
-                            android:textColor="@android:color/black"
-                            android:textSize="14sp" />
-                        <TextView
-                            android:id="@+id/score5"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_marginStart="8dp"
-                            android:text="@string/score_17_20"
-                            android:textColor="@color/primary_blue"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-
-                    <ProgressBar
-                        android:id="@+id/progress5"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="4dp"
-                        android:layout_marginTop="8dp"
-                        android:progress="85"
-                        android:progressDrawable="@drawable/button_background" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/role_button_background"
-                        android:backgroundTint="@color/light_blue"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/ai_feedback"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:id="@+id/feedback5"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/q5_feedback"
-                            android:textColor="@android:color/black"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_question_result" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -681,7 +326,7 @@
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
                             android:layout_marginStart="8dp"
-                            android:text="@string/percent_92"
+                            android:text="0%"
                             android:textColor="@android:color/black"
                             android:textStyle="bold" />
                     </RelativeLayout>
@@ -691,7 +336,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="8dp"
                         android:layout_marginTop="8dp"
-                        android:progress="92"
+                        android:progress="0"
                         android:progressDrawable="@drawable/button_background"
                         android:progressTint="#4CAF50" />
 
@@ -715,7 +360,7 @@
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
                             android:layout_marginStart="8dp"
-                            android:text="@string/percent_78_analysis"
+                            android:text="---"
                             android:textColor="@android:color/black"
                             android:textStyle="bold" />
                     </RelativeLayout>
@@ -725,7 +370,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="8dp"
                         android:layout_marginTop="8dp"
-                        android:progress="78"
+                        android:progress="0"
                         android:progressDrawable="@drawable/button_background"
                         android:progressTint="#FF9800" />
 
@@ -749,7 +394,7 @@
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
                             android:layout_marginStart="8dp"
-                            android:text="@string/percent_96_analysis"
+                            android:text="---"
                             android:textColor="@android:color/black"
                             android:textStyle="bold" />
                     </RelativeLayout>
@@ -759,7 +404,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="8dp"
                         android:layout_marginTop="8dp"
-                        android:progress="96"
+                        android:progress="0"
                         android:progressDrawable="@drawable/button_background"
                         android:progressTint="@color/primary_blue" />
 

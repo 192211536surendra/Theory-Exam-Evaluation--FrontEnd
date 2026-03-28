@@ -3,6 +3,7 @@ package com.simats.app_ai.remote
 import com.simats.app_ai.models.*
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -89,11 +90,11 @@ interface ApiService {
     @GET("student/my_results")
     suspend fun getStudentMyResults(@Header("Authorization") token: String): Response<List<StudentMyResultsResponse>>
 
-    @GET("student/analytics")
+    @GET("student/performance_analytics")
     suspend fun getStudentAnalytics(@Header("Authorization") token: String): Response<StudentAnalyticsResponse>
 
     @GET("student/exams")
-    suspend fun getStudentExams(@Header("Authorization") token: String): Response<List<ExamModel>>
+    suspend fun getStudentExams(@Header("Authorization") token: String): Response<StudentExamsWrapper>
 
     @GET("student/theory_result/{exam_id}")
     suspend fun getStudentTheoryResult(
@@ -157,10 +158,14 @@ interface ApiService {
         @Part files: List<MultipartBody.Part>
     ): Response<MessageResponse>
 
-    @POST("faculty/evaluate_theory/{exam_id}")
+    @Multipart
+    @POST("faculty/evaluate_theory_combined")
     suspend fun evaluateTheoryBulk(
         @Header("Authorization") token: String,
-        @Path("exam_id") examId: Int
+        @Part("exam_id") examId: RequestBody,
+        @Part qpPdf: MultipartBody.Part?,
+        @Part maPdf: MultipartBody.Part,
+        @Part studentPdfs: List<MultipartBody.Part>
     ): Response<EvaluateTheoryResponse>
 
     @GET("faculty/theory_results/{exam_id}")
@@ -168,6 +173,13 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Path("exam_id") examId: Int
     ): Response<TheoryResultsResponse>
+
+    @DELETE("faculty/delete_theory_result/{exam_id}/{roll}")
+    suspend fun deleteTheoryResult(
+        @Header("Authorization") token: String,
+        @Path("exam_id") examId: Int,
+        @Path("roll") roll: String
+    ): Response<ResponseBody>
 
     // --- Faculty OMR Exam Management ---
     @POST("faculty/create_omr_exam")
@@ -201,4 +213,11 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Path("exam_id") examId: Int
     ): Response<OMRResultsResponse>
+
+    @DELETE("faculty/delete_omr_result/{exam_id}/{roll}")
+    suspend fun deleteOmrResult(
+        @Header("Authorization") token: String,
+        @Path("exam_id") examId: Int,
+        @Path("roll") roll: String
+    ): Response<ResponseBody>
 }

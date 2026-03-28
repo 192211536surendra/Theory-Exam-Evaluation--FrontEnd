@@ -19,7 +19,6 @@ class DepartmentAdapter(
         val tvDeptHead: TextView = view.findViewById(R.id.tv_dept_head)
         val tvFacultyCount: TextView = view.findViewById(R.id.tv_faculty_count)
         val tvStudentsCount: TextView = view.findViewById(R.id.tv_students_count)
-        val tvCoursesCount: TextView = view.findViewById(R.id.tv_courses_count)
         val btnMore: ImageView = view.findViewById(R.id.btn_more)
     }
 
@@ -36,7 +35,6 @@ class DepartmentAdapter(
         holder.tvDeptHead.text = "Head: ${department.head}"
         holder.tvFacultyCount.text = department.facultyCount.toString()
         holder.tvStudentsCount.text = department.studentCount.toString()
-        holder.tvCoursesCount.text = department.courseCount.toString()
 
         holder.btnMore.setOnClickListener { view ->
             val popup = PopupMenu(view.context, view)

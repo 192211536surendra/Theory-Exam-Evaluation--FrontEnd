@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official OMR Sheet</title>
+<style>
+    @page { margin: 15mm; size: A4; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: white;
+        color: black;
+    }
+    .sheet {
+        width: 180mm;
+        margin: auto;
+        border: 2px solid black;
+        padding: 10mm;
+        box-sizing: border-box;
+    }
+    .header {
+        height: 90mm; /* Large top space to safely bypass 37% computer vision crop */
+        border-bottom: 3px solid black;
+        margin-bottom: 10mm;
+        display: flex;
+        flex-direction: column;
+    }
+    .title {
+        text-align: center;
+        width: 100%;
+        margin-bottom: 25px;
+    }
+    .title h1 { margin: 0; font-size: 28px; letter-spacing: 2px; }
+    .title h3 { margin: 5px 0 0 0; font-size: 16px; font-weight: normal; }
+    
+    .top-sections {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+    
+    .student-info { flex: 1; margin-top: 10px; }
+    .info-line { margin-bottom: 35px; font-size: 18px; border-bottom: 1px dotted black; padding-bottom: 5px; width: 90%; }
+    
+    .roll-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+    .roll-text { font-weight: bold; font-size: 20px; margin-bottom: 15px; margin-right: 5px; }
+    
+    .roll-boxes {
+        display: flex;
+        border: 2px solid black;
+    }
+    .roll-box {
+        width: 45px;
+        height: 60px;
+        border-right: 2px solid black;
+    }
+    .roll-box:last-child {
+        border-right: none;
+    }
+
+    .content {
+        display: flex;
+        justify-content: space-between;
+        margin-left: 0px;
+        width: 100%;
+    }
+    .column { width: 18%; }
+    
+    .question {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+    .q-num {
+        width: 20px;
+        text-align: right;
+        margin-right: 7px;
+        font-weight: bold;
+        font-size: 13px;
+    }
+    .bubbles {
+        display: flex;
+        gap: 8px;
+    }
+    .bubble {
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid black;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .bubble-text { font-size: 10px; color: #444; }
+</style>
+</head>
+<body>
+<div class="sheet">
+    <div class="header">
+        <div class="title">
+            <h1>YOUR INSTITUTE NAME</h1>
+            <h3>OMR ANSWER SHEET</h3>
+        </div>
+
+        <div class="top-sections">
+            <div class="student-info">
+                <div class="info-line">Name: </div>
+                <div class="info-line">Batch / Semester: </div>
+                <div class="info-line">Test Date: </div>
+            </div>
+
+            <div class="roll-section">
+                <div class="roll-text">ROLL NO.</div>
+                <div class="roll-boxes">
+                    <div class="roll-box"></div>
+                    <div class="roll-box"></div>
+                    <div class="roll-box"></div>
+                    <div class="roll-box"></div>
+                    <div class="roll-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 100 QUESTION BUBBLES -->
+    <div class="content">
+        <script>
+            // Generate 5 columns
+            for(let c=0; c<5; c++) {
+                document.write('<div class="column">');
+                for(let r=1; r<=20; r++) {
+                    let qNum = (c * 20) + r;
+                    document.write(`
+                        <div class="question">
+                            <div class="q-num">${qNum}</div>
+                            <div class="bubbles">
+                                <div class="bubble"><span class="bubble-text">A</span></div>
+                                <div class="bubble"><span class="bubble-text">B</span></div>
+                                <div class="bubble"><span class="bubble-text">C</span></div>
+                                <div class="bubble"><span class="bubble-text">D</span></div>
+                            </div>
+                        </div>
+                    `);
+                }
+                document.write('</div>');
+            }
+        </script>
+    </div>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 package com.simats.app_ai.models
 
+import com.google.gson.JsonElement
 import com.google.gson.annotations.SerializedName
 
 data class MessageResponse(
@@ -28,8 +29,9 @@ data class UserResponse(
     @SerializedName("designation") val designation: String?,
     @SerializedName("experience_years") val experienceYears: Int?,
     @SerializedName("qualification") val qualification: String?,
-    @SerializedName("exams_completed", alternate = ["completed_exams", "examsCompleted"]) val examsCompleted: Int = 0,
-    @SerializedName("exams_pending", alternate = ["pending_exams", "examsPending"]) val examsPending: Int = 0
+    @SerializedName("exams_completed", alternate = ["completed_exams", "examsCompleted", "total_exams"]) val examsCompleted: Int = 0,
+    @SerializedName("exams_pending", alternate = ["pending_exams", "examsPending", "active_exams"]) val examsPending: Int = 0,
+    @SerializedName("course_count", alternate = ["courseCount", "total_courses"]) val courseCount: Int = 0
 )
 
 data class LoginRequest(
@@ -43,6 +45,7 @@ data class CreateUserRequest(
     @SerializedName("role") val role: String,
     @SerializedName("department_code") val departmentCode: String,
     @SerializedName("roll_number") val rollNumber: String? = null,
+    @SerializedName("faculty_id") val facultyId: String? = null,
     @SerializedName("semester") val semester: Int? = null,
     @SerializedName("cgpa") val cgpa: Double? = null,
     @SerializedName("designation") val designation: String? = null,
@@ -69,14 +72,19 @@ data class CreateExamResponse(
 
 data class ExamModel(
     @SerializedName("exam_id", alternate = ["examId", "id"]) val id: Int,
-    @SerializedName("exam_name", alternate = ["examName", "exam_title"]) val examName: String,
+    @SerializedName("exam_name", alternate = ["examName", "exam_title", "name"]) val examName: String,
     @SerializedName("type") val type: String? = "THEORY",
-    @SerializedName("course_code", alternate = ["courseCode", "subject_code"]) val courseCode: String? = null,
+    @SerializedName("course_code", alternate = ["courseCode", "subject_code", "subjectCode"]) val courseCode: String? = null,
     @SerializedName("created_at", alternate = ["createdAt", "date"]) val createdAt: String? = null,
     @SerializedName("status") val status: String? = "Upcoming",
-    @SerializedName("total_marks", alternate = ["totalMarks", "max_score"]) val totalMarks: Int? = null,
-    @SerializedName("subject_code", alternate = ["subjectCode", "course_code"]) val subjectCode: String? = null
-)
+    @SerializedName("total_marks", alternate = [
+        "totalMarks", "max_score", "max_marks", "exam_total", "marks", 
+        "total_score", "exam_marks", "exam_marks_total", "full_marks", 
+        "total_points", "total_marks_theory"
+    ]) val totalMarks: Double? = null
+) {
+    val subjectCode: String? get() = courseCode
+}
 
 // --- OMR Models ---
 data class CreateOMRExamRequest(
@@ -122,9 +130,9 @@ data class CreateDepartmentRequest(
     @SerializedName("name") val name: String,
     @SerializedName("code") val code: String,
     @SerializedName("head") val head: String,
-    @SerializedName("facultyCount") val facultyCount: Int,
-    @SerializedName("studentCount") val studentCount: Int,
-    @SerializedName("courseCount") val courseCount: Int
+    @SerializedName("faculty_count", alternate = ["facultyCount"]) val facultyCount: Int,
+    @SerializedName("student_count", alternate = ["studentCount"]) val studentCount: Int,
+    @SerializedName("course_count", alternate = ["courseCount"]) val courseCount: Int
 )
 
 data class DepartmentResponse(
@@ -132,9 +140,9 @@ data class DepartmentResponse(
     @SerializedName("name") val name: String,
     @SerializedName("code") val code: String,
     @SerializedName("head") val head: String?,
-    @SerializedName("facultyCount") val facultyCount: Int,
-    @SerializedName("studentCount") val studentCount: Int,
-    @SerializedName("courseCount") val courseCount: Int
+    @SerializedName("faculty_count", alternate = ["facultyCount", "total_faculty"]) val facultyCount: Int,
+    @SerializedName("student_count", alternate = ["studentCount", "total_students"]) val studentCount: Int,
+    @SerializedName("course_count", alternate = ["courseCount", "total_courses"]) val courseCount: Int
 )
 
 // --- Student Models ---
@@ -160,35 +168,80 @@ data class RecentResult(
 )
 
 data class StudentTheoryResultDetail(
-    @SerializedName("exam_name", alternate = ["examName", "exam_title"]) val examName: String,
-    @SerializedName("subject", alternate = ["subject_code", "course_code"]) val subject: String,
-    @SerializedName("max_score", alternate = ["total_marks"]) val totalMarks: Int,
-    @SerializedName("total_score", alternate = ["obtained_marks"]) val obtainedMarks: Double,
-    @SerializedName("grade", alternate = ["result_grade"]) val grade: String,
-    @SerializedName("overall_comment", alternate = ["feedback", "ai_feedback", "aiFeedback", "comment"]) val feedback: String?,
-    @SerializedName("answers", alternate = ["question_results", "results", "questions"]) val answers: List<TheoryAnswerDetail>?
+    @SerializedName("exam_name", alternate = ["examName", "exam_title", "title"]) val examName: String? = null,
+    @SerializedName("subject", alternate = ["subject_code", "course_code", "subject_name"]) val subject: String? = null,
+    @SerializedName("student_name", alternate = ["studentName", "name"]) val studentName: String? = null,
+    @SerializedName("student_roll", alternate = ["studentRoll", "roll_number", "roll"]) val studentRoll: String? = null,
+    @SerializedName("score", alternate = ["obtained_marks", "marks", "total_score", "marks_obtained", "marksObtained", "obtainedMarks"]) val obtainedMarks: Double? = null,
+    @SerializedName("total_marks", alternate = ["max_score", "totalMarks", "max_marks", "exam_total", "exam_marks", "full_marks"]) val totalMarks: Double? = null,
+    @SerializedName("grade", alternate = ["result_grade", "final_grade"]) val grade: String? = null,
+    @SerializedName("overall_comment", alternate = ["comment", "feedback", "ai_feedback", "aiFeedback", "overall_feedback"]) val feedback: String? = null,
+    @SerializedName("analysis", alternate = ["per_question", "results_per_question", "answers", "questions", "answer_details", "theory_answers", "perQuestion", "results", "question_wise_marks", "detailed_results", "evaluation", "data"]) val answers: List<TheoryAnswerDetail>? = null,
+    @SerializedName("rank", alternate = ["student_rank", "overall_rank"]) val rank: String? = null,
+    @SerializedName("percentile", alternate = ["student_percentile"]) val percentile: String? = null,
+    @SerializedName("date", alternate = ["created_at", "exam_date", "createdAt"]) val date: String? = null,
+    @SerializedName("percent", alternate = ["percentage", "score_percent", "obtained_percent", "score_percentage"]) val percentage: Double? = null,
+    @SerializedName("result_json") val resultJson: JsonElement? = null
+)
+
+data class ResultJsonData(
+    @SerializedName("analysis", alternate = ["results_per_question", "per_question", "answers", "questions", "question_results", "perQuestion", "results"]) val perQuestion: List<TheoryAnswerDetail>? = null,
+    @SerializedName("overall_comment", alternate = ["comment", "feedback", "overall_feedback"]) val overallComment: String? = null,
+    @SerializedName("score", alternate = ["total_score", "obtained_marks", "marks"]) val totalScore: Double? = null,
+    @SerializedName("max_score", alternate = ["total_marks"]) val maxScore: Double? = null,
+    @SerializedName("percent", alternate = ["percentage"]) val percent: Double? = null
 )
 
 data class TheoryAnswerDetail(
-    @SerializedName("question_number", alternate = ["q_no", "question_no"]) val questionNumber: Int,
-    @SerializedName("marks", alternate = ["score", "obtained_marks"]) val marks: Double,
-    @SerializedName("feedback", alternate = ["comment", "ai_feedback", "aiFeedback"]) val feedback: String
+    @SerializedName("question_number", alternate = ["q_no", "question_no", "number", "questionNo"]) val questionNumber: Int? = null,
+    @SerializedName("score", alternate = ["marks", "obtained_marks", "points", "marks_obtained"]) val marks: Double? = null,
+    @SerializedName("max_score", alternate = ["max_marks", "total_marks", "full_marks"]) val maxScore: Double? = null,
+    @SerializedName("comment", alternate = ["feedback", "ai_feedback", "aiFeedback", "feedback_text", "ai_comment", "question_feedback", "evaluation_feedback", "ai_feedback_text", "aiComment"]) val feedback: String? = null,
+    @SerializedName("question_text", alternate = ["question", "text", "q_text", "questionTitle"]) val questionText: String? = null,
+    @SerializedName("student_answer", alternate = ["answer", "studentAnswer", "response"]) val studentAnswer: String? = null,
+    @SerializedName("answer_key", alternate = ["correct_answer", "model_answer", "answerKey"]) val answerKey: String? = null
 )
 
 data class StudentMyResultsResponse(
     @SerializedName("exam_id", alternate = ["examId", "id"]) val examId: Int,
     @SerializedName("exam_name", alternate = ["examName", "exam_title"]) val examName: String,
-    @SerializedName("percent", alternate = ["percentage", "score_percent"]) val percent: Double?,
+    @SerializedName("percent", alternate = ["percentage", "score_percent", "percent_score", "score_percentage"]) val percent: Double?,
+    @SerializedName("marks", alternate = ["obtained_marks", "score", "total_score", "marks_obtained", "obtainedMarks"]) var obtainedMarks: Double? = null,
+    @SerializedName("total_marks", alternate = [
+        "totalMarks", "max_score", "max_marks", "exam_total", "full_marks", "exam_marks"
+    ]) var totalMarks: Double? = null,
     @SerializedName("overall_comment", alternate = ["aiFeedback", "feedback", "comment"]) val aiFeedback: String?,
     @SerializedName("performance", alternate = ["performance_level"]) val performance: String?,
     @SerializedName("created_at", alternate = ["createdAt", "date"]) val createdAt: String?
 )
 
+data class StudentExamsWrapper(
+    @SerializedName("exams", alternate = ["data", "all_exams"]) val theoryExams: List<ExamModel>? = null,
+    @SerializedName("omr_exams") val omrExams: List<ExamModel>? = null
+) {
+    val allExams: List<ExamModel> get() = (theoryExams ?: emptyList()) + (omrExams ?: emptyList())
+}
+
 data class StudentAnalyticsResponse(
     @SerializedName("average") val average: Double,
     @SerializedName("highest") val highest: Double,
     @SerializedName("lowest") val lowest: Double,
-    @SerializedName("performance") val performance: String
+    @SerializedName("performance") val performance: String,
+    @SerializedName("month") val month: AnalyticsDetail? = null,
+    @SerializedName("semester") val semester: AnalyticsDetail? = null,
+    @SerializedName("year") val year: AnalyticsDetail? = null,
+    @SerializedName("trend") val trend: List<TrendItem>? = null
+)
+
+data class AnalyticsDetail(
+    @SerializedName("average") val average: Double,
+    @SerializedName("highest") val highest: Double,
+    @SerializedName("lowest") val lowest: Double
+)
+
+data class TrendItem(
+    @SerializedName("month") val month: Int,
+    @SerializedName("percent") val percent: Double
 )
 
 // --- Evaluation Models ---
@@ -199,16 +252,28 @@ data class EvaluateTheoryResponse(
 )
 
 data class TheoryResultsResponse(
-    @SerializedName("exam_id") val examId: Int,
-    @SerializedName("results") val results: List<TheoryResultItem>
+    @SerializedName("exam_id") val examId: Int?,
+    @SerializedName("total_students", alternate = ["totalStudents"]) val totalStudents: Int? = null,
+    @SerializedName("pass_count", alternate = ["passCount"]) val passCount: Int? = null,
+    @SerializedName("fail_count", alternate = ["failCount"]) val failCount: Int? = null,
+    @SerializedName("average_score", alternate = ["averageScore", "avg_score"]) val averageScore: Double? = null,
+    @SerializedName("total_marks", alternate = [
+        "totalMarks", "max_score", "max_marks", "exam_total", "marks", 
+        "total_score", "exam_marks", "exam_marks_total", "full_marks", 
+        "total_points", "total_marks_theory"
+    ]) val totalMarks: Double? = null,
+    @SerializedName("results") val results: List<TheoryResultItem>?
 )
 
 data class TheoryResultItem(
-    @SerializedName("student_id") val studentId: Int,
-    @SerializedName("student_name") val studentName: String,
-    @SerializedName("roll_number") val rollNumber: String,
-    @SerializedName("marks") val marks: Double,
-    @SerializedName("grade") val grade: String
+    @SerializedName("student_id") val studentId: Int?,
+    @SerializedName("student_name", alternate = ["name", "full_name", "studentName"]) val studentName: String?,
+    @SerializedName("roll_number", alternate = ["roll_no", "student_roll", "rollNumber"]) val rollNumber: String?,
+    @SerializedName("marks", alternate = ["total_score", "score", "obtained_marks", "obtainedMarks"]) val marks: Double?,
+    @SerializedName("max_marks", alternate = ["max_score", "maxMarks"]) val maxMarks: Double?,
+    @SerializedName("percentage", alternate = ["percent"]) val percentage: Double?,
+    @SerializedName("grade", alternate = ["result_grade"]) val grade: String?,
+    @SerializedName("status") val status: String?
 )
 
 data class UploadAnswerKeyRequest(
@@ -231,16 +296,17 @@ data class EvaluateOMRResponse(
 )
 
 data class OMRResultsResponse(
-    @SerializedName("total_students") val totalStudents: Int,
-    @SerializedName("pass_count") val passCount: Int,
-    @SerializedName("fail_count") val failCount: Int,
-    @SerializedName("average_score") val averageScore: Double,
-    @SerializedName("results") val results: List<OMRResultItem>
+    @SerializedName("total_students", alternate = ["totalStudents"]) val totalStudents: Int?,
+    @SerializedName("pass_count", alternate = ["passCount", "passed_count"]) val passCount: Int?,
+    @SerializedName("fail_count", alternate = ["failCount", "failed_count"]) val failCount: Int?,
+    @SerializedName("average_score", alternate = ["averageScore", "avg_score"]) val averageScore: Double?,
+    @SerializedName("results") val results: List<OMRResultItem>?
 )
 
 data class OMRResultItem(
-    @SerializedName("student_roll") val studentRoll: String,
-    @SerializedName("score") val score: Double,
-    @SerializedName("grade") val grade: String,
-    @SerializedName("percentage") val percentage: Double
+    @SerializedName("student_name", alternate = ["name", "full_name", "studentName", "fullName"]) val studentName: String?,
+    @SerializedName("student_roll", alternate = ["roll_no", "rollNumber", "roll", "roll_number", "studentRoll"]) val studentRoll: String?,
+    @SerializedName("score", alternate = ["marks", "total_score", "obtained_marks"]) val score: Double?,
+    @SerializedName("grade", alternate = ["result_grade"]) val grade: String?,
+    @SerializedName("percentage", alternate = ["percent", "score_percent"]) val percentage: Double?
 )

@@ -1,5 +1,6 @@
 package com.simats.app_ai
 
+import android.widget.AutoCompleteTextView
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -34,6 +35,7 @@ class ManageUsersActivity : AppCompatActivity() {
     
     private val facultyList = mutableListOf<User>()
     private val studentList = mutableListOf<User>()
+    private val departmentList = mutableListOf<Department>()
 
     private lateinit var tvTotalCount: TextView
     private lateinit var tvActiveCount: TextView
@@ -107,6 +109,24 @@ class ManageUsersActivity : AppCompatActivity() {
 
         // Initial fetch
         fetchUsers("faculty")
+        fetchDepartments()
+    }
+
+    private fun fetchDepartments() {
+        val token = UserRepository.authToken ?: return
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.apiService.getDepartments(token)
+                if (response.isSuccessful && response.body() != null) {
+                    departmentList.clear()
+                    departmentList.addAll(response.body()!!.map { 
+                        Department(id = it.id, name = it.name, code = it.code, head = it.head ?: "", facultyCount = it.facultyCount, studentCount = it.studentCount, courseCount = it.courseCount)
+                    })
+                }
+            } catch (e: Exception) {
+                // Silent failure or log
+            }
+        }
     }
 
     private fun filterUsers(query: String) {
@@ -116,7 +136,9 @@ class ManageUsersActivity : AppCompatActivity() {
         } else {
             val filtered = currentList.filter { 
                 it.name.contains(query, ignoreCase = true) || 
-                it.email.contains(query, ignoreCase = true) 
+                it.email.contains(query, ignoreCase = true) ||
+                it.rollNumber.contains(query, ignoreCase = true) ||
+                it.facultyId.contains(query, ignoreCase = true)
             }
             userAdapter.updateUsers(filtered)
         }
@@ -139,9 +161,12 @@ class ManageUsersActivity : AppCompatActivity() {
                             email = profile.email,
                             details = profile.department ?: role.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.ROOT) else it.toString() },
                             type = if (role == "faculty") UserType.FACULTY else UserType.STUDENT,
+                            rollNumber = profile.rollNumber ?: "",
+                            facultyId = profile.facultyId ?: "",
                             isActive = profile.isActive,
                             examsCompleted = profile.examsCompleted,
-                            examsPending = profile.examsPending
+                            examsPending = profile.examsPending,
+                            courseCount = profile.courseCount
                         )
                     }
 
@@ -207,7 +232,19 @@ class ManageUsersActivity : AppCompatActivity() {
 
         val etFullName = view.findViewById<EditText>(R.id.et_full_name)
         val etEmail = view.findViewById<EditText>(R.id.et_email)
-        val etDepartment = view.findViewById<EditText>(R.id.et_department)
+        val etDepartment = view.findViewById<AutoCompleteTextView>(R.id.et_department)
+        
+        // Setup Department Dropdown
+        val deptNames = departmentList.map { it.name }
+        val adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, deptNames)
+        etDepartment.setAdapter(adapter)
+        
+        var selectedDeptCode: String? = null
+        etDepartment.setOnItemClickListener { _, _, position, _ ->
+            selectedDeptCode = departmentList[position].code
+        }
+
+        val etFacultyId = view.findViewById<EditText>(R.id.et_faculty_id)
         val etDesignation = view.findViewById<EditText>(R.id.et_designation)
         val etQualification = view.findViewById<EditText>(R.id.et_qualification)
         val etExperience = view.findViewById<EditText>(R.id.et_experience)
@@ -232,6 +269,7 @@ class ManageUsersActivity : AppCompatActivity() {
             val dept = etDepartment.text.toString().trim()
             val role = if (isFacultyTabSelected) "faculty" else "student"
             
+            var facultyId: String? = null
             var designation: String? = null
             var qualification: String? = null
             var experience: Int? = null
@@ -239,12 +277,13 @@ class ManageUsersActivity : AppCompatActivity() {
             var semester: Int? = null
 
             if (isFacultyTabSelected) {
+                facultyId = etFacultyId.text.toString().trim()
                 designation = etDesignation.text.toString().trim()
                 qualification = etQualification.text.toString().trim()
                 experience = etExperience.text.toString().trim().toIntOrNull()
                 
-                if (designation.isEmpty() || qualification.isEmpty() || experience == null) {
-                    Toast.makeText(this, "Please fill designation, qualification and experience", Toast.LENGTH_SHORT).show()
+                if (facultyId.isEmpty() || designation.isEmpty() || qualification.isEmpty() || experience == null) {
+                    Toast.makeText(this, "Please fill faculty ID, designation, qualification and experience", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
             } else {
@@ -257,8 +296,8 @@ class ManageUsersActivity : AppCompatActivity() {
                 }
             }
             
-            if (name.isEmpty() || email.isEmpty() || dept.isEmpty()) {
-                Toast.makeText(this, "Please fill all required fields", Toast.LENGTH_SHORT).show()
+            if (name.isEmpty() || email.isEmpty() || selectedDeptCode == null) {
+                Toast.makeText(this, "Please fill all required fields and select a department", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -266,8 +305,9 @@ class ManageUsersActivity : AppCompatActivity() {
                 fullName = name, 
                 email = email, 
                 role = role, 
-                departmentCode = dept, 
+                departmentCode = selectedDeptCode!!, 
                 rollNumber = rollNumber,
+                facultyId = facultyId,
                 semester = semester,
                 designation = designation,
                 qualification = qualification,
@@ -315,13 +355,16 @@ class ManageUsersActivity : AppCompatActivity() {
             val json = JSONObject(errorBody)
             val details = json.optString("details", "")
             val message = json.optString("message", "")
+            val error = json.optString("error", "")
             
             when {
                 details.contains("Duplicate entry") || details.contains("1062") -> {
                     if (details.contains("roll_number")) "A user with this Roll Number already exists."
                     else if (details.contains("email")) "A user with this Email Address already exists."
+                    else if (details.contains("faculty_id")) "A user with this Faculty ID already exists."
                     else "This user already exists in the system."
                 }
+                error.isNotEmpty() -> error
                 message.isNotEmpty() -> message
                 details.isNotEmpty() -> details
                 else -> "An unexpected error occurred (Code: $errorCode)"

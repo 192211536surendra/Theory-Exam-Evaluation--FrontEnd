@@ -43,6 +43,8 @@ class MainActivity : AppCompatActivity() {
         val signInButton: Button = findViewById(R.id.sign_in_button)
         val moreOptions: ImageButton = findViewById(R.id.more_options)
 
+        val roleButtons = listOf(studentButton, facultyButton)
+
         moreOptions.setOnClickListener {
             val popup = PopupMenu(this, it)
             popup.menu.add("Admin Login")
@@ -57,16 +59,14 @@ class MainActivity : AppCompatActivity() {
 
         studentButton.setOnClickListener {
             selectedRole = "student"
-            updateRoleButtons(studentButton, facultyButton)
-            signInButton.isEnabled = true
-            signInButton.setTextColor(resources.getColor(android.R.color.white, null))
+            updateRoleButtons(studentButton, roleButtons)
+            enableSignIn(signInButton)
         }
 
         facultyButton.setOnClickListener {
             selectedRole = "faculty"
-            updateRoleButtons(facultyButton, studentButton)
-            signInButton.isEnabled = true
-            signInButton.setTextColor(resources.getColor(android.R.color.white, null))
+            updateRoleButtons(facultyButton, roleButtons)
+            enableSignIn(signInButton)
         }
 
         signInButton.setOnClickListener {
@@ -87,6 +87,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun enableSignIn(signInButton: Button) {
+        signInButton.isEnabled = true
+        signInButton.setTextColor(resources.getColor(android.R.color.white, null))
+    }
+
     private fun loginUser(email: String, password: String, role: String) {
         lifecycleScope.launch {
             try {
@@ -97,6 +102,7 @@ class MainActivity : AppCompatActivity() {
                     "student" -> RetrofitClient.apiService.studentLogin(loginRequest)
                     "faculty" -> RetrofitClient.apiService.facultyLogin(loginRequest)
                     "admin" -> RetrofitClient.apiService.adminLogin(loginRequest)
+                    "staff" -> RetrofitClient.apiService.facultyLogin(loginRequest) // Assuming staff uses faculty login for now
                     else -> null
                 }
                 
@@ -150,6 +156,7 @@ class MainActivity : AppCompatActivity() {
                         type = when (role) {
                             "student" -> UserType.STUDENT
                             "faculty" -> UserType.FACULTY
+                            "staff" -> UserType.FACULTY
                             else -> UserType.FACULTY // Default for admin
                         },
                         rollNumber = profile.rollNumber ?: ""
@@ -159,6 +166,7 @@ class MainActivity : AppCompatActivity() {
                         "student" -> Intent(this@MainActivity, DashboardActivity::class.java)
                         "faculty" -> Intent(this@MainActivity, FacultyDashboardActivity::class.java)
                         "admin" -> Intent(this@MainActivity, AdminDashboardActivity::class.java)
+                        "staff" -> Intent(this@MainActivity, FacultyDashboardActivity::class.java)
                         else -> Intent(this@MainActivity, MainActivity::class.java)
                     }
                     startActivity(intent)
@@ -225,11 +233,15 @@ class MainActivity : AppCompatActivity() {
         alertDialog.window?.attributes = layoutParams
     }
 
-    private fun updateRoleButtons(selected: Button, other: Button) {
-        selected.setBackgroundResource(R.drawable.button_background)
-        selected.setTextColor(resources.getColor(android.R.color.white, null))
-        
-        other.setBackgroundResource(R.drawable.role_button_background)
-        other.setTextColor(resources.getColor(android.R.color.darker_gray, null))
+    private fun updateRoleButtons(selected: Button, allButtons: List<Button>) {
+        allButtons.forEach { button ->
+            if (button == selected) {
+                button.setBackgroundResource(R.drawable.button_background)
+                button.setTextColor(resources.getColor(android.R.color.white, null))
+            } else {
+                button.setBackgroundResource(R.drawable.role_button_background)
+                button.setTextColor(resources.getColor(android.R.color.darker_gray, null))
+            }
+        }
     }
 }

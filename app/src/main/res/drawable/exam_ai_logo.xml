@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Shield Background -->
+    <path
+        android:fillColor="#12172B"
+        android:pathData="M100,20 L165,45 V110 C165,150 135,185 100,195 C65,185 35,150 35,110 V45 Z" />
+
+    <!-- Shield Border -->
+    <path
+        android:strokeColor="#448AFF"
+        android:strokeWidth="2.5"
+        android:pathData="M100,20 L165,45 V110 C165,150 135,185 100,195 C65,185 35,150 35,110 V45 Z" />
+
+    <!-- Graduation Cap (Mortarboard) -->
+    <!-- Top Part (Diamond) -->
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M100,55 L135,75 L100,95 L65,75 Z" />
+
+    <!-- Tassel -->
+    <path
+        android:strokeColor="#448AFF"
+        android:strokeWidth="2"
+        android:pathData="M135,75 V95" />
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M135,100 A3.5,3.5 0 1,1 134.99,100 Z" />
+
+    <!-- Stand -->
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M97.5,95 H102.5 V125 H112.5 V130 H87.5 V125 H97.5 Z" />
+
+    <!-- Connectivity Nodes (Left) -->
+    <path
+        android:strokeColor="#448AFF"
+        android:strokeWidth="1.2"
+        android:pathData="M48,115 L62,135" />
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M48,115 A2,2 0 1,1 47.99,115 Z" />
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M62,135 A2,2 0 1,1 61.99,135 Z" />
+
+    <!-- Connectivity Nodes (Right) -->
+    <path
+        android:strokeColor="#448AFF"
+        android:strokeWidth="1.2"
+        android:pathData="M152,115 L138,135" />
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M152,115 A2,2 0 1,1 151.99,115 Z" />
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M138,135 A2,2 0 1,1 137.99,135 Z" />
+
+</vector>

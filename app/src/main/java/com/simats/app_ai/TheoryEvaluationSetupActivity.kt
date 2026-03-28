@@ -203,31 +203,25 @@ class TheoryEvaluationSetupActivity : AppCompatActivity() {
         val token = UserRepository.authToken ?: return
         startButton.visibility = View.GONE
         progressLayout.visibility = View.VISIBLE
-        progressStatus.text = "Preparing files for upload..."
+        progressStatus.text = "Uploading and starting AI Evaluation..."
         progressBar.isIndeterminate = true
 
         lifecycleScope.launch {
             try {
-                // 1. Upload Question Paper and Model Answer (Answer Key)
-                val qpPart = qpUri?.let { uriToMultipartBodyPart(it, "question_paper") }
-                val maPart = maUri?.let { uriToMultipartBodyPart(it, "answer_key") }
+                val examIdBody = examId.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+                
+                val qpPart = qpUri?.let { uriToMultipartBodyPart(it, "qp_pdf") }
+                val maPart = maUri?.let { uriToMultipartBodyPart(it, "ma_pdf") } ?: throw Exception("Model answer is required")
+                val studentParts = saUris.map { uriToMultipartBodyPart(it, "student_pdfs")!! }
 
-                val fileResponse = RetrofitClient.apiService.uploadTheoryFiles(token, examId, maPart, qpPart)
-                if (!fileResponse.isSuccessful) {
-                    throw Exception("Failed to upload exam files: ${fileResponse.message()}")
-                }
+                val evalResponse = RetrofitClient.apiService.evaluateTheoryBulk(
+                    token,
+                    examIdBody,
+                    qpPart,
+                    maPart,
+                    studentParts
+                )
 
-                // 2. Upload Student Answer Sheets
-                progressStatus.text = "Uploading student answer sheets..."
-                val sheetParts = saUris.map { uriToMultipartBodyPart(it, "files")!! }
-                val sheetResponse = RetrofitClient.apiService.uploadTheorySheets(token, examId, sheetParts)
-                if (!sheetResponse.isSuccessful) {
-                    throw Exception("Failed to upload answer sheets: ${sheetResponse.message()}")
-                }
-
-                // 3. Start Evaluation
-                progressStatus.text = "Starting AI Evaluation..."
-                val evalResponse = RetrofitClient.apiService.evaluateTheoryBulk(token, examId)
                 if (evalResponse.isSuccessful) {
                     val result = evalResponse.body()
                     Toast.makeText(this@TheoryEvaluationSetupActivity, "Evaluation started! Success: ${result?.evaluatedSuccessfully}, Failed: ${result?.failed}", Toast.LENGTH_LONG).show()

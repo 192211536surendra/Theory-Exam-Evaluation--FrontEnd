@@ -1,6 +1,7 @@
 package com.simats.app_ai
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
@@ -14,12 +15,10 @@ class CreateExamActivity : AppCompatActivity() {
     private lateinit var etExamTitle: EditText
     private lateinit var spinnerCategory: Spinner
     
-    // Theory fields
     private lateinit var theorySection: LinearLayout
     private lateinit var etSubjectCode: EditText
     private lateinit var etTotalMarks: EditText
     
-    // OMR fields
     private lateinit var omrSection: LinearLayout
     private lateinit var etTotalQuestions: EditText
     private lateinit var etOptionsPerQuestion: EditText
@@ -126,22 +125,30 @@ class CreateExamActivity : AppCompatActivity() {
     }
 
     private fun sendCreateRequest(request: CreateExamRequest) {
-        val token = UserRepository.authToken ?: return
+        val token = UserRepository.authToken
+        if (token == null) {
+            Toast.makeText(this, "Authentication error. Please login again.", Toast.LENGTH_SHORT).show()
+            return
+        }
         
         createButton.isEnabled = false
         createButton.text = "Creating..."
         
         lifecycleScope.launch {
             try {
+                Log.d("CreateExam", "Sending request: $request")
                 val response = RetrofitClient.apiService.createExam(token, request)
                 if (response.isSuccessful) {
-                    Toast.makeText(this@CreateExamActivity, response.body()?.message, Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@CreateExamActivity, "Exam created successfully", Toast.LENGTH_LONG).show()
                     finish()
                 } else {
-                    Toast.makeText(this@CreateExamActivity, "Error: ${response.code()}", Toast.LENGTH_SHORT).show()
+                    val errorBody = response.errorBody()?.string() ?: "Unknown error"
+                    Log.e("CreateExam", "Failed. Code: ${response.code()}, Error: $errorBody")
+                    Toast.makeText(this@CreateExamActivity, "Error ${response.code()}: $errorBody", Toast.LENGTH_LONG).show()
                 }
             } catch (e: Exception) {
-                Toast.makeText(this@CreateExamActivity, "Connection Failed", Toast.LENGTH_SHORT).show()
+                Log.e("CreateExam", "Exception: ${e.message}", e)
+                Toast.makeText(this@CreateExamActivity, "Connection Error: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
             } finally {
                 createButton.isEnabled = true
                 createButton.text = "Create Exam"

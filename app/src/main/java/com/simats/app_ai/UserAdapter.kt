@@ -28,6 +28,7 @@ class UserAdapter(
         val ivMore: ImageView = view.findViewById(R.id.iv_more)
         val examsCompleted: TextView = view.findViewById(R.id.tv_exams_completed)
         val examsPending: TextView = view.findViewById(R.id.tv_exams_pending)
+        val tvCourseCount: TextView = view.findViewById(R.id.tv_course_count)
         val llExamStats: LinearLayout = view.findViewById(R.id.ll_exam_stats)
     }
 
@@ -47,8 +48,13 @@ class UserAdapter(
             holder.llExamStats.visibility = View.VISIBLE
             holder.examsCompleted.text = "Done: ${user.examsCompleted}"
             holder.examsPending.text = "Pending: ${user.examsPending}"
+            holder.tvCourseCount.text = "Courses: ${user.courseCount}"
         } else {
-            holder.llExamStats.visibility = View.GONE
+            // For faculty, we can also show course count if available
+            holder.llExamStats.visibility = View.VISIBLE
+            holder.examsCompleted.visibility = View.GONE
+            holder.examsPending.visibility = View.GONE
+            holder.tvCourseCount.text = "Courses: ${user.courseCount}"
         }
         
         updateStatusUI(holder.status, user.isActive)

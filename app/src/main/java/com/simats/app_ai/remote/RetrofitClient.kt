@@ -7,19 +7,25 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
-    // For Emulator use: "http://10.0.2.2:5000/"
-    // For Physical Device: Use your machine's IP (e.g., "http://192.168.1.5:5000/")
-    private const val BASE_URL = "http://10.247.81.119:5000/"
+    /** 
+     * IMPORTANT: 
+     * - For Emulator: Use "http://10.0.2.2:5000/"
+     * - For Physical Device: Use your computer's local IP (e.g., "http://192.168.x.x:5000/")
+     *   Check your IP using 'ipconfig' (Windows) or 'ifconfig' (Mac/Linux)
+     */
+    private const val BASE_URL = "http://10.177.49.119:5000/"
 
     private val okHttpClient: OkHttpClient by lazy {
-        val logging = HttpLoggingInterceptor()
-        logging.setLevel(HttpLoggingInterceptor.Level.BODY)
+        val logging = HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        }
 
         OkHttpClient.Builder()
             .addInterceptor(logging)
-            .connectTimeout(30, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
-            .writeTimeout(30, TimeUnit.SECONDS)
+            .connectTimeout(300, TimeUnit.SECONDS) // Increased to 5 minutes for AI processing
+            .readTimeout(300, TimeUnit.SECONDS)
+            .writeTimeout(300, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(true)
             .build()
     }
 
@@ -35,4 +41,3 @@ object RetrofitClient {
         retrofit.create(ApiService::class.java)
     }
 }
-

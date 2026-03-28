@@ -31,7 +31,7 @@ class OMREvaluationCompletedActivity : AppCompatActivity() {
             val intent = Intent(this, StudentResultsListActivity::class.java)
             intent.putExtra("EXAM_ID", examId)
             intent.putExtra("EXAM_NAME", examName)
-            intent.putExtra("EXAM_TYPE", "OMR_RESULT")
+            intent.putExtra("EXAM_TYPE", "OMR")
             startActivity(intent)
         }
 

@@ -27,7 +27,6 @@ class DepartmentDetailsActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.tv_dept_head).text = it.head
             findViewById<TextView>(R.id.tv_faculty_count).text = it.facultyCount.toString()
             findViewById<TextView>(R.id.tv_students_count).text = it.studentCount.toString()
-            findViewById<TextView>(R.id.tv_courses_count).text = it.courseCount.toString()
         }
     }
 }

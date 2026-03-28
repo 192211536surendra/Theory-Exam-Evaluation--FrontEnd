@@ -4,6 +4,8 @@
     <color name="white">#FFFFFFFF</color>
     <color name="primary_blue">#1976D2</color>
     <color name="light_blue">#E3F2FD</color>
+    <color name="logo_blue">#448AFF</color>
+    <color name="logo_navy">#12172B</color>
     <color name="orange_text">#FB8C00</color>
     <color name="orange_bg">#FFF3E0</color>
     <color name="success_green">#4CAF50</color>

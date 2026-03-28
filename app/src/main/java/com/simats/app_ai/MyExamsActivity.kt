@@ -60,7 +60,7 @@ class MyExamsActivity : AppCompatActivity() {
             try {
                 val response = RetrofitClient.apiService.getStudentExams(token)
                 if (response.isSuccessful && response.body() != null) {
-                    val exams = response.body()!!
+                    val exams = response.body()!!.allExams
                     // Broad filter: Show EVERYTHING that isn't completed or evaluated
                     val upcoming = exams.filter { 
                         val s = it.status?.lowercase()?.trim() ?: ""
@@ -101,7 +101,7 @@ class MyExamsActivity : AppCompatActivity() {
             tvDate.text = rawDate?.split("T")?.get(0) ?: "Scheduled"
             
             tvStatus.text = exam.status ?: "Pending"
-            tvMarks.text = "Total Marks: ${exam.totalMarks ?: 0}"
+            tvMarks.text = "Total Marks: ${exam.totalMarks ?: 0.0}"
             
             upcomingContainer.addView(itemView)
         }
